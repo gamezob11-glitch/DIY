@@ -27,21 +27,21 @@ const router = createBrowserRouter([
     element: <Shop />,
     errorElement: <NotFound />,
   },
-  {
-    path: "/blog",
-    element: <Blog />,
-    errorElement: <NotFound />,
-  },
-  {
-    path: "/tutorial",
-    element: <Tutorial />,
-    errorElement: <NotFound />,
-  },
-  {
-    path: "/contact",
-    element: <Contact />,
-    errorElement: <NotFound />,
-  },
+  // {
+  //   path: "/blog",
+  //   element: <Blog />,
+  //   errorElement: <NotFound />,
+  // },
+  // {
+  //   path: "/tutorial",
+  //   element: <Tutorial />,
+  //   errorElement: <NotFound />,
+  // },
+  // {
+  //   path: "/contact",
+  //   element: <Contact />,
+  //   errorElement: <NotFound />,
+  // },
   {
     path: "/add-product",
     element: <AddProduct />,

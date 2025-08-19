@@ -23,9 +23,9 @@ const Navbar = () => {
   const MenuItem = [
     { name: "Home", url: "/" },
     { name: "Shop", url: "/shop" },
-    { name: "Blog", url: "/blog" },
-    { name: "Tutorial", url: "/tutorial" },
-    { name: "Contact", url: "/contact" },
+    // { name: "Blog", url: "/blog" },
+    // { name: "Tutorial", url: "/tutorial" },
+    // { name: "Contact", url: "/contact" },
     ...(isLoggedIn
       ? [{ name: "Logout", url: "/logout", onClick: handleLogout }]
       : [

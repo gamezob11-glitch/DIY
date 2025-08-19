@@ -8,6 +8,7 @@ const API = axios.create({
   },
 });
 
+// Interceptor สำหรับ request
 API.interceptors.request.use(
   (config) => {
     const token = TokenService.getLocalAccessToken();
@@ -16,22 +17,25 @@ API.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// เพิ่ม response interceptor เพื่อ handle 401 Unauthorized
+// Interceptor สำหรับ response
 API.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Token หมดอายุหรือไม่ valid
       TokenService.removeUser();
-      window.location.href = '/login';
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }
 );
+
+// ฟังก์ชันดึงข้อมูลสินค้าทั้งหมด
+export const fetchProducts = async () => {
+  const response = await API.get("products"); // เปลี่ยน endpoint ตามหลัง baseURL
+  return response.data;
+};
 
 export default API;

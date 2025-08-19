@@ -1,9 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import Home from "../Pages/Home";
-import AddRestaurant from "../Pages/AddRestaurant";
-import UpdateRestaurant from "../Pages/UpdateRestaurant";
+import AddProduct from "../Pages/AddProduct";
+import UpdateProduct from "../Pages/UpdateProduct";
+import Shop from "../Pages/Shop";
+// import Blog from "../Pages/Blog";
+// import Tutorial from "../Pages/Tutorial";
+// import Contact from "../Pages/Contact";
 import Login from "../Pages/login";
-import Register from "../Pages/register";
+import Register from "../Pages/Register";
 
 const NotFound = () => (
   <div style={{ textAlign: "center", marginTop: 40 }}>
@@ -19,13 +23,33 @@ const router = createBrowserRouter([
     errorElement: <NotFound />,
   },
   {
-    path: "/add-restaurant",
-    element: <AddRestaurant />,
+    path: "/shop",
+    element: <Shop />,
     errorElement: <NotFound />,
   },
   {
-    path: "/update-restaurant/:id",
-    element: <UpdateRestaurant />,
+    path: "/blog",
+    element: <Blog />,
+    errorElement: <NotFound />,
+  },
+  {
+    path: "/tutorial",
+    element: <Tutorial />,
+    errorElement: <NotFound />,
+  },
+  {
+    path: "/contact",
+    element: <Contact />,
+    errorElement: <NotFound />,
+  },
+  {
+    path: "/add-product",
+    element: <AddProduct />,
+    errorElement: <NotFound />,
+  },
+  {
+    path: "/update-product/:id",
+    element: <UpdateProduct />,
     errorElement: <NotFound />,
   },
   {
@@ -43,4 +67,5 @@ const router = createBrowserRouter([
     element: <NotFound />,
   },
 ]);
+
 export default router;
